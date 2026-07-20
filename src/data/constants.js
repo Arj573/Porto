@@ -8,11 +8,19 @@ import movistaProject from "../images/movista.png";
 import fggProject from "../images/fggProject.png";
 import kalbeFarma from "../images/kalbeFarma.png";
 import bca from "../images/bca.png";
+import btn from "../images/btnLogo.webp";
+import bri from "../images/briLogo.png";
 import katalonLogo from "../images/katalonLogo.png";
 import seleniumLogo from "../images/seleniumLogo.png";
 import k6Logo from "../images/k6Logo.png";
 import playwrightLogo from "../images/playwrightLogo.png";
 import appiumLogo from "../images/appiumLogo.png";
+import cssLogo from "../images/cssLogo.jpg";
+import jsLogo from "../images/jsLogo.png";
+import htmlLogo from "../images/htmlLogo.jpg";
+import reactJsLogo from "../images/reactJsLogo.png";
+import javaLogo from "../images/javaLogo.webp";
+import mysqlLogo from "../images/mysqlLogo.png";
 // document
 import resume from "../doc/Arjuna-QualityAssurance.pdf";
 import antiBullying from "../doc/antiBullying.pdf";
@@ -66,22 +74,19 @@ export const skills = [
     skills: [
       {
         name: "React Js",
-        image:
-          "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xMS41IC0xMC4yMzE3NCAyMyAyMC40NjM0OCI+CiAgPHRpdGxlPlJlYWN0IExvZ288L3RpdGxlPgogIDxjaXJjbGUgY3g9IjAiIGN5PSIwIiByPSIyLjA1IiBmaWxsPSIjNjFkYWZiIi8+CiAgPGcgc3Ryb2tlPSIjNjFkYWZiIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiPgogICAgPGVsbGlwc2Ugcng9IjExIiByeT0iNC4yIi8+CiAgICA8ZWxsaXBzZSByeD0iMTEiIHJ5PSI0LjIiIHRyYW5zZm9ybT0icm90YXRlKDYwKSIvPgogICAgPGVsbGlwc2Ugcng9IjExIiByeT0iNC4yIiB0cmFuc2Zvcm09InJvdGF0ZSgxMjApIi8+CiAgPC9nPgo8L3N2Zz4K",
+        image: reactJsLogo,
       },
       {
         name: "HTML",
-        image: "https://www.w3.org/html/logo/badge/html5-badge-h-solo.png",
+        image: htmlLogo,
       },
       {
         name: "CSS",
-        image:
-          "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/CSS3_logo_and_wordmark.svg/1452px-CSS3_logo_and_wordmark.svg.png",
+        image: cssLogo,
       },
       {
         name: "JavaScript",
-        image:
-          "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/JavaScript-logo.png/800px-JavaScript-logo.png",
+        image: jsLogo,
       },
     ],
   },
@@ -94,13 +99,11 @@ export const skills = [
       },
       {
         name: "Java",
-        image:
-          "https://cdn4.iconfinder.com/data/icons/logos-and-brands/512/181_Java_logo_logos-512.png",
+        image: javaLogo,
       },
       {
         name: "MySQL",
-        image:
-          "https://raw.githubusercontent.com/devicons/devicon/master/icons/mysql/mysql-original-wordmark.svg",
+        image: mysqlLogo,
       },
       {
         name: "Mendix",
@@ -210,6 +213,52 @@ export const experiences = [
       "Manual testing",
       "Communication",
       "Back-end testing",
+    ],
+  },
+  {
+    id: 6,
+    img: btn,
+    role: "Quality Assurance Analyst",
+    company: "PT Bank Tabungan Negara Tbk",
+    date: "May 2026 - July 2026",
+    desc: "Performed User Acceptance Testing (UAT), API testing using Postman, end-to-end testing, defect analysis, and cross-functional collaboration to ensure the quality, reliability, and successful delivery of banking applications.",
+    highlights: [
+      "Conduct User Acceptance Testing (UAT) activities, including test scenario preparation, execution, and result validation to ensure system quality and business requirement alignment.",
+      "Perform API testing using Postman to validate system integration, endpoint functionality, and data accuracy.",
+      "Collaborate with business users, developers, and project stakeholders to identify issues and ensure smooth implementation delivery.",
+      "Analyze testing results, document defects, and provide detailed reports for issue tracking and resolution.",
+      "Support end-to-end testing processes across banking applications to maintain system stability and reliability.",
+      "Contribute to QA documentation and continuous improvement initiatives within the testing process.",
+    ],
+    doc: "/",
+    skills: [
+      "Automation testing",
+      "Manual testing",
+      "Communication",
+      "Back-end testing",
+      "Agile methodology",
+    ],
+  },
+  {
+    id: 7,
+    img: bri,
+    role: "Quality Assurance Engineer",
+    company: "PT Bank Rakyat Indonesia Tbk",
+    date: "July 2026 - Present",
+    desc: "Performed User Acceptance Testing (UAT), API testing using Postman, end-to-end testing, defect analysis, and cross-functional collaboration to ensure the quality, reliability, and successful delivery of banking applications.",
+    highlights: [
+      "Developed and maintained automated test scripts using Katalon Studio with the BDD Cucumber framework to ensure application quality and functionality.",
+      "Conducted performance testing using ghz to evaluate system performance, reliability, and response behavior under various workloads.",
+      "Prepared and maintained QA documentation, including test cases, test results, and defect reports to support testing activities.",
+      "Collaborated with cross-functional teams within an Agile development environment to ensure timely and high-quality software delivery.",
+    ],
+    doc: "/",   
+    skills: [
+      "Automation testing",
+      "Performance testing",
+      "Communication",
+      "Back-end testing",
+      "Agile methodology",
     ],
   },
 ];
