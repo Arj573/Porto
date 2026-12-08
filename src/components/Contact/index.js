@@ -1,60 +1,59 @@
-import React from 'react'
-import styled from 'styled-components'
-import { useRef } from 'react';
-import emailjs from 'emailjs-com';
-import { Snackbar } from '@mui/material';
+import React from "react";
+import styled from "styled-components";
+import { useRef } from "react";
+import emailjs from "emailjs-com";
+import { Snackbar, Alert, Portal } from "@mui/material";
 
 const Container = styled.div`
-display: flex;
-flex-direction: column;
-justify-content: center;
-position: relative;
-z-index: 1;
-align-items: center;
-@media (max-width: 960px) {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+  align-items: center;
+  @media (max-width: 960px) {
     padding: 0px;
-}
-`
+  }
+`;
 
 const Wrapper = styled.div`
-position: relative;
-display: flex;
-justify-content: space-between;
-align-items: center;
-flex-direction: column;
-width: 100%;
-max-width: 1350px;
-padding: 0px 0px 80px 0px;
-gap: 12px;
-@media (max-width: 960px) {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-direction: column;
+  width: 100%;
+  max-width: 1350px;
+  padding: 0px 0px 80px 0px;
+  gap: 12px;
+  @media (max-width: 960px) {
     flex-direction: column;
-}
-`
+  }
+`;
 
 const Title = styled.div`
-font-size: 42px;
-text-align: center;
-font-weight: 600;
-margin-top: 20px;
+  font-size: 42px;
+  text-align: center;
+  font-weight: 600;
+  margin-top: 20px;
   color: ${({ theme }) => theme.text_primary};
   @media (max-width: 768px) {
-      margin-top: 12px;
-      font-size: 32px;
+    margin-top: 12px;
+    font-size: 32px;
   }
 `;
 
 const Desc = styled.div`
-    font-size: 18px;
-    text-align: center;
-    max-width: 600px;
-    color: ${({ theme }) => theme.text_secondary};
-    @media (max-width: 768px) {
-        margin-top: 12px;
-        font-size: 16px;
-        padding: 0px 30px 0px 30px;
-    }
+  font-size: 18px;
+  text-align: center;
+  max-width: 600px;
+  color: ${({ theme }) => theme.text_secondary};
+  @media (max-width: 768px) {
+    margin-top: 12px;
+    font-size: 16px;
+    padding: 0px 30px 0px 30px;
+  }
 `;
-
 
 const ContactForm = styled.form`
   width: 95%;
@@ -67,14 +66,14 @@ const ContactForm = styled.form`
   box-shadow: rgba(23, 92, 230, 0.15) 0px 4px 24px;
   margin-top: 28px;
   gap: 12px;
-`
+`;
 
 const ContactTitle = styled.div`
   font-size: 24px;
   margin-bottom: 6px;
   font-weight: 600;
   color: ${({ theme }) => theme.text_primary};
-`
+`;
 
 const ContactInput = styled.input`
   flex: 1;
@@ -88,7 +87,7 @@ const ContactInput = styled.input`
   &:focus {
     border: 1px solid ${({ theme }) => theme.primary};
   }
-`
+`;
 
 const ContactInputMessage = styled.textarea`
   flex: 1;
@@ -102,7 +101,7 @@ const ContactInputMessage = styled.textarea`
   &:focus {
     border: 1px solid ${({ theme }) => theme.primary};
   }
-`
+`;
 
 const ContactButton = styled.input`
   width: 100%;
@@ -133,33 +132,48 @@ const ContactButton = styled.input`
       font-size: 18px;
   }
   
-`
-
-
+`;
 
 const Contact = () => {
-
   //hooks
   const [open, setOpen] = React.useState(false);
   const form = useRef();
 
+  const [snackbarMessage, setSnackbarMessage] = React.useState("");
+  const [snackbarSeverity, setSnackbarSeverity] = React.useState("success");
+
   const handleSubmit = (e) => {
     e.preventDefault();
-    emailjs.sendForm('service_tox7kqs', 'template_nv7k7mj', form.current, 'SybVGsYS52j2TfLbi')
-      .then((result) => {
-        setOpen(true);
-        form.current.reset();
-      }, (error) => {
-        console.log(error.text);
-      });
-  }
-
+    emailjs
+      .sendForm(
+        "service_zdga0dd",
+        "template_xxvc5zd",
+        form.current,
+        "l-8gZJfXIE-_OnF9J"
+      )
+      .then(
+        (result) => {
+          setSnackbarMessage("Email sent successfully!");
+          setSnackbarSeverity("success");
+          setOpen(true);
+          form.current.reset();
+        },
+        (error) => {
+          setSnackbarMessage("Failed to send email. Please try again.");
+          setSnackbarSeverity("error");
+          setOpen(true);
+          console.error(error.text);
+        }
+      );
+  };
 
   return (
     <Container>
       <Wrapper>
         <Title id="contact">Contact</Title>
-        <Desc>Feel free to reach out to me for any questions or opportunities!</Desc>
+        <Desc>
+          Feel free to reach out to me for any questions or opportunities!
+        </Desc>
         <ContactForm ref={form} onSubmit={handleSubmit} name="contact-me">
           <ContactTitle>Contact Me 🚀</ContactTitle>
           <ContactInput placeholder="Your Email" name="from_email" />
@@ -168,21 +182,43 @@ const Contact = () => {
           <ContactInputMessage placeholder="Message" rows="4" name="message" />
           <ContactButton type="submit" value="Send" />
         </ContactForm>
-        <script>
-        const scriptURL = 'https://script.google.com/macros/s/AKfycbyVFku9Q3uz2BdFfzZpKy0Uxnf76NfF10sXlrwoqC7EYwR7pbOjs0hwmlbC7SFpvE05/exec'
-        const form = document.forms['contact-me']
-        </script>
-        <Snackbar
-          open={open}
-          autoHideDuration={6000}
-          onClose={()=>setOpen(false)}
-          message="Email sent successfully!"
-          severity="success"
-        />
+        <Portal>
+          <Snackbar
+            open={open}
+            autoHideDuration={6000}
+            onClose={() => setOpen(false)}
+            anchorOrigin={{
+              vertical: "top",
+              horizontal: "right",
+            }}
+            sx={{
+              position: "fixed",
+              zIndex: 999999,
+              top: "24px !important",
+              right: "24px !important",
+            }}
+          >
+            <Alert
+              onClose={() => setOpen(false)}
+              severity={snackbarSeverity}
+              variant="filled"
+              elevation={10}
+              sx={{
+                width: "100%",
+                minWidth: "320px",
+                borderRadius: "12px",
+                fontSize: "15px",
+                fontWeight: 500,
+                boxShadow: "0px 8px 30px rgba(0,0,0,0.35)",
+              }}
+            >
+              {snackbarMessage}
+            </Alert>
+          </Snackbar>
+        </Portal>
       </Wrapper>
     </Container>
-    
-  )
-}
+  );
+};
 
 export default Contact;

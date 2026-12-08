@@ -8,12 +8,17 @@
   <body>
     <script>
       const scriptURL =
-        "https://script.google.com/macros/s/AKfycbyVFku9Q3uz2BdFfzZpKy0Uxnf76NfF10sXlrwoqC7EYwR7pbOjs0hwmlbC7SFpvE05/exec";
+        "https://script.google.com/macros/s/AKfycbwk1pWcHMwZCoAVVtIT5Mq8uLbR_Hm-cV8F_tkTIprr5eJT5Hk60J0Awf5WK7y8eSYgZg/exec";
       const form = document.forms["contact-me"];
-
+    
       form.addEventListener("submit", (e) => {
         e.preventDefault();
-        fetch(scriptURL, { method: "POST", body: new FormData(form) })
+    
+        // Kirim data langsung dari FormData
+        fetch(scriptURL, {
+          method: "POST",
+          body: new FormData(form),
+        })
           .then((response) => console.log("Success!", response))
           .catch((error) => console.error("Error!", error.message));
       });
